@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>觉醒地图 · 普通人的世界认知系统</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@300;400;600;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f0e8;
+    --gold: #c8952a;
+    --gold-light: #e8b84b;
+    --red: #c0392b;
+    --jade: #1a6b5a;
+    --jade-light: #27ae60;
+    --sky: #2980b9;
+    --purple: #6c3483;
+    --orange: #e67e22;
+    --dim: rgba(10,10,15,0.06);
+    --serif: 'Noto Serif SC', serif;
+    --display: 'ZCOOL XiaoWei', serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--serif);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 20% 50%, #1a0a00 0%, var(--ink) 60%),
+                radial-gradient(ellipse at 80% 20%, #000a1a 0%, transparent 50%);
+  }
+
+  .star-field {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(200,149,42,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, rgba(200,149,42,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 15%, rgba(200,149,42,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 85%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    background-size: 300px 200px, 400px 300px, 200px 400px, 500px 250px, 350px 450px, 250px 350px, 450px 200px, 300px 500px;
+    animation: drift 60s linear infinite;
+  }
+
+  @keyframes drift {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(-50px, -30px); }
+  }
+
+  .hero-center { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+
+  .tagline-pre {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, #fff 0%, var(--gold-light) 40%, var(--gold) 70%, #8b5e1a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(245,240,232,0.7);
+    margin: 1.5rem auto;
+    max-width: 600px;
+    line-height: 1.8;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.1s forwards;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+  }
+
+  .scroll-cta {
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.4s forwards;
+  }
+  .scroll-btn {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+    z-index: -1;
+  }
+  .scroll-btn:hover { color: var(--ink); }
+  .scroll-btn:hover::before { transform: translateX(0); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(200,149,42,0.2);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.3rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    border-radius: 2px;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; }
+
+  .section-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.6);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .gold { color: var(--gold); }
+  .jade { color: var(--jade-light); }
+  .sky-c { color: #5dade2; }
+  .red-c { color: #e74c3c; }
+  .orange-c { color: var(--orange); }
+
+  /* ── WORLD MAP SECTION ── */
+  #worldmap {
+    background: linear-gradient(180deg, var(--ink) 0%, #050510 100%);
+    padding-bottom: 4rem;
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5px;
+  }
+
+  .domain-card {
+    background: #0d0d18;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .domain-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .domain-card:hover { transform: translateY(-4px); border-color: rgba(200,149,42,0.3); }
+  .domain-card:hover::before { opacity: 1; }
+
+  .domain-card.gold-theme::before { background: linear-gradient(135deg, rgba(200,149,42,0.08) 0%, transparent 60%); }
+  .domain-card.jade-theme::before { background: linear-gradient(135deg, rgba(39,174,96,0.08) 0%, transparent 60%); }
+  .domain-card.sky-theme::before { background: linear-gradient(135deg, rgba(41,128,185,0.08) 0%, transparent 60%); }
+  .domain-card.red-theme::before { background: linear-gradient(135deg, rgba(192,57,43,0.08) 0%, transparent 60%); }
+  .domain-card.purple-theme::before { background: linear-gradient(135deg, rgba(108,52,131,0.08) 0%, transparent 60%); }
+  .domain-card.orange-theme::before { background: linear-gradient(135deg, rgba(230,126,34,0.08) 0%, transparent 60%); }
+
+  .card-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+  .card-tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .card-title {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+
+  .resource-list { list-style: none; }
+  .resource-list li {
+    padding: 0.4rem 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.65);
+  }
+  .resource-list li:first-child { border-top: none; }
+  .resource-list a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+    flex: 1;
+  }
+  .resource-list a:hover { color: var(--gold); }
+  .res-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .gold-dot { background: var(--gold); }
+  .jade-dot { background: var(--jade-light); }
+  .sky-dot { background: #5dade2; }
+  .red-dot { background: #e74c3c; }
+  .purple-dot { background: #9b59b6; }
+  .orange-dot { background: var(--orange); }
+
+  .free-badge {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+  .free-badge.free { background: rgba(39,174,96,0.2); color: var(--jade-light); border: 1px solid rgba(39,174,96,0.3); }
+  .free-badge.paid { background: rgba(200,149,42,0.15); color: var(--gold); border: 1px solid rgba(200,149,42,0.3); }
+
+  /* ── MONEY SECTION ── */
+  #money {
+    background: linear-gradient(180deg, #050510 0%, #0a0800 100%);
+    padding-bottom: 4rem;
+  }
+
+  .money-intro {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+    text-align: center;
+  }
+  .money-intro p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: rgba(245,240,232,0.7);
+    font-weight: 300;
+  }
+
+  .money-matrix {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .matrix-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(200,149,42,0.2);
+  }
+
+  .money-tier {
+    margin-bottom: 3rem;
+  }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .money-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .money-card:hover {
+    background: rgba(200,149,42,0.05);
+    border-color: rgba(200,149,42,0.25);
+    transform: translateY(-2px);
+  }
+
+  .money-card-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+  .money-card-title {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--paper);
+  }
+  .money-card-desc {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    font-weight: 300;
+  }
+  .money-steps {
+    list-style: none;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.6);
+  }
+  .money-steps li {
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .money-steps li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  .income-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .badge-low { background: rgba(39,174,96,0.15); color: var(--jade-light); border: 1px solid rgba(39,174,96,0.25); }
+  .badge-mid { background: rgba(230,126,34,0.15); color: var(--orange); border: 1px solid rgba(230,126,34,0.25); }
+  .badge-high { background: rgba(200,149,42,0.15); color: var(--gold); border: 1px solid rgba(200,149,42,0.25); }
+
+  /* ── MINDSET SECTION ── */
+  #mindset {
+    background: linear-gradient(180deg, #0a0800 0%, #050510 100%);
+    padding-bottom: 5rem;
+  }
+
+  .mindset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    gap: 4rem;
+  }
+
+  @media (max-width: 768px) {
+    .mindset-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    nav { padding: 0.8rem 1rem; }
+    .nav-links { display: none; }
+  }
+
+  .mindset-col-title {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .principle {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .principle:last-child { border-bottom: none; }
+  .principle-num {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .principle-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .principle-text {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── ROADMAP ── */
+  #roadmap {
+    background: #050510;
+    padding-bottom: 5rem;
+  }
+
+  .roadmap-track {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+  }
+  .roadmap-track::before {
+    content: '';
+    position: absolute;
+    left: calc(2rem + 20px);
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold) 0%, rgba(200,149,42,0.1) 100%);
+  }
+
+  .roadmap-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .roadmap-node {
+    width: 41px;
+    height: 41px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    background: var(--ink);
+    z-index: 1;
+  }
+  .roadmap-content { flex: 1; padding-top: 0.5rem; }
+  .roadmap-phase {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .roadmap-title {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+  .roadmap-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 0.8rem;
+  }
+  .roadmap-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .rtag {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    color: rgba(245,240,232,0.45);
+    font-family: var(--mono);
+  }
+
+  /* ── RESOURCES HUB ── */
+  #resources {
+    background: linear-gradient(180deg, #050510 0%, var(--ink) 100%);
+    padding-bottom: 5rem;
+  }
+
+  .resource-hub {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .hub-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 1rem;
+  }
+
+  .hub-tab {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    cursor: pointer;
+    color: rgba(245,240,232,0.5);
+    background: transparent;
+    letter-spacing: 0.1em;
+    transition: all 0.2s;
+  }
+  .hub-tab.active, .hub-tab:hover {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .resource-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .res-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 1rem;
+    border-radius: 3px;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .res-item:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(200,149,42,0.2);
+    transform: translateY(-1px);
+  }
+  .res-item-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    color: var(--paper);
+  }
+  .res-item-desc {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .res-item-tag {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    margin-top: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── QUOTE BREAKS ── */
+  .quote-break {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: rgba(200,149,42,0.04);
+    border-top: 1px solid rgba(200,149,42,0.1);
+    border-bottom: 1px solid rgba(200,149,42,0.1);
+    margin: 2rem 0;
+  }
+  .quote-text {
+    font-family: var(--display);
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: var(--gold);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .quote-attr {
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(245,240,232,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(200,149,42,0.15);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--display);
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.35);
+    font-family: var(--mono);
+    letter-spacing: 0.2em;
+    margin-bottom: 2rem;
+  }
+  .footer-note {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.3);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,149,42,0.3), transparent);
+    margin: 0;
+  }
+
+  .highlight-box {
+    background: rgba(200,149,42,0.07);
+    border: 1px solid rgba(200,149,42,0.2);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.8);
+  }
+  .highlight-box strong { color: var(--gold); }
+
+  .domain-card.featured {
+    grid-column: span 2;
+  }
+  @media (max-width: 768px) {
+    .domain-card.featured { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">觉醒地图</div>
+  <ul class="nav-links">
+    <li><a href="#worldmap">世界认知</a></li>
+    <li><a href="#money">财富密码</a></li>
+    <li><a href="#mindset">思维系统</a></li>
+    <li><a href="#roadmap">成长路径</a></li>
+    <li><a href="#resources">资源库</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="star-field"></div>
+  <div class="hero-center">
+    <p class="tagline-pre">普通人的 · 世界认知与财富觉醒系统</p>
+    <h1 class="hero-title">觉醒地图</h1>
+    <p class="hero-sub">你不是输在起跑线上，你只是还没有地图。<br>从认知世界，到认知自己，到创造财富，到幸福生活。</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">8</span>
+        <span class="stat-label">核心认知域</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">免费优质资源</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">30+</span>
+        <span class="stat-label">赚钱路径</span>
+      </div>
+    </div>
+    <div class="scroll-cta">
+      <a href="#worldmap" class="scroll-btn">开始觉醒 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: 世界认知地图 -->
+<section id="worldmap">
+  <div class="section-header reveal">
+    <span class="section-num">01 · 世界认知地图</span>
+    <h2 class="section-title">你需要先看见<span class="gold">整个世界</span></h2>
+    <p class="section-desc">大多数人的认知边界就是父母的认知边界。突破它，你需要系统性地了解世界运转的8个核心维度。</p>
+  </div>
+
+  <div class="map-grid">
+    <!-- 经济与金融 -->
+    <div class="domain-card gold-theme reveal">
+      <span class="card-icon">💰</span>
+      <span class="card-tag gold">Domain 01</span>
+      <h3 class="card-title gold">经济与金融世界</h3>
+      <p class="card-desc">钱是如何流动的？谁在控制价格？为什么有人越来越富？理解货币、市场、资本才能参与游戏。</p>
+      <ul class="resource-list">
+        <li><span class="res-dot gold-dot"></span><a href="https://www.coursera.org/learn/financial-markets-global" target="_blank">金融市场全球课 · Yale</a><span class="free-badge free">免费旁听</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://www.khanacademy.org/economics-finance-domain" target="_blank">Khan Academy 经济学</a><span class="free-badge free">完全免费</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://www.investopedia.com" target="_blank">Investopedia 金融词典</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://haokan.baidu.com/v?vid=11732723450528498629" target="_blank">货币战争·理解通货膨胀</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://www.bilibili.com/video/BV1Bs411d7rx" target="_blank">经济机器是如何运转的·达里奥</a><span class="free-badge free">B站免费</span></li>
+      </ul>
+    </div>
+
+    <!-- 科技与未来 -->
+    <div class="domain-card sky-theme reveal">
+      <span class="card-icon">🚀</span>
+      <span class="card-tag sky-c">Domain 02</span>
+      <h3 class="card-title sky-c">科技与未来趋势</h3>
+      <p class="card-desc">AI、能源、生物技术正在重写规则。看懂技术趋势的人总是先一步站在风口上。</p>
+      <ul class="resource-list">
+        <li><span class="res-dot sky-dot"></span><a href="https://www.ted.com/topics/technology" target="_blank">TED · 科技前沿演讲</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot sky-dot"></span><a href="https://roadtoai.cn" target="_blank">AI学习路线图</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot sky-dot"></span><a href="https://www.mckinsey.com/featured-insights/mckinsey-global-institute" target="_blank">麦肯锡全球趋势报告</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot sky-dot"></span><a href="https://ourworldindata.org" target="_blank">Our World in Data · 数据看世界</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot sky-dot"></span><a href="https://www.technologyreview.com" target="_blank">MIT Technology Review</a><span class="free-badge free">部分免费</span></li>
+      </ul>
+    </div>
+
+    <!-- 历史与规律 -->
+    <div class="domain-card red-theme reveal">
+      <span class="card-icon">📜</span>
+      <span class="card-tag red-c">Domain 03</span>
+      <h3 class="card-title red-c">历史规律与文明</h3>
+      <p class="card-desc">历史不只是过去，它是未来的剧本。帝国兴衰、财富迁移、权力更替——所有的规律都在历史里。</p>
+      <ul class="resource-list">
+        <li><span class="res-dot red-dot"></span><a href="https://www.bilibili.com/video/BV1JW411K7Yw" target="_blank">文明 · 全球历史纪录片</a><span class="free-badge free">B站免费</span></li>
+        <li><span class="res-dot red-dot"></span><a href="https://www.khanacademy.org/humanities/world-history" target="_blank">Khan Academy 世界史</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot red-dot"></span><a href="https://www.bridgewater.com/research-and-insights/ray-dalios-principles-for-dealing-with-the-changing-world-order" target="_blank">达里奥·世界秩序变迁</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot red-dot"></span><a href="https://www.youtube.com/@OverSimplified" target="_blank">OverSimplified · 历史动画</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot red-dot"></span><a href="https://ctext.org/zh" target="_blank">中国哲学书电子化计划</a><span class="free-badge free">免费</span></li>
+      </ul>
+    </div>
+
+    <!-- 心理与人性 -->
+    <div class="domain-card purple-theme reveal">
+      <span class="card-icon">🧠</span>
+      <span class="card-tag" style="color:#9b59b6">Domain 04</span>
+      <h3 class="card-title" style="color:#9b59b6">心理学与人性密码</h3>
+      <p class="card-desc">理解人性是最高维度的竞争力。为什么人们做这些决定？如何影响别人？如何管理自己？</p>
+      <ul class="resource-list">
+        <li><span class="res-dot purple-dot"></span><a href="https://www.coursera.org/learn/the-science-of-well-being" target="_blank">幸福科学 · Yale爆款课</a><span class="free-badge free">免费旁听</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://www.ted.com/topics/psychology" target="_blank">TED · 心理学演讲精选</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://psychologytoday.com" target="_blank">Psychology Today</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://www.bilibili.com/video/BV1pb4y1k7VM" target="_blank">影响力·说服力心理学</a><span class="free-badge free">B站免费</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://www.16personalities.com/ch" target="_blank">MBTI人格测试与解析</a><span class="free-badge free">免费</span></li>
+      </ul>
+    </div>
+
+    <!-- 社会结构 -->
+    <div class="domain-card jade-theme reveal">
+      <span class="card-icon">🌐</span>
+      <span class="card-tag jade">Domain 05</span>
+      <h3 class="card-title jade">社会结构与阶层</h3>
+      <p class="card-desc">社会是有规则的游戏。阶层、人脉、信息差、资源配置——看懂它，才能主动选择位置而不是被动接受命运。</p>
+      <ul class="resource-list">
+        <li><span class="res-dot jade-dot"></span><a href="https://www.edx.org/learn/sociology" target="_blank">edX 社会学课程</a><span class="free-badge free">免费旁听</span></li>
+        <li><span class="res-dot jade-dot"></span><a href="https://www.pewresearch.org" target="_blank">皮尤研究中心·社会数据</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot jade-dot"></span><a href="https://www.inequality.org" target="_blank">不平等研究报告</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot jade-dot"></span><a href="https://sociologicalscience.com" target="_blank">Sociological Science 期刊</a><span class="free-badge free">开放获取</span></li>
+        <li><span class="res-dot jade-dot"></span><a href="https://www.bilibili.com/video/BV1sE411Y7yK" target="_blank">社会学十大经典理论</a><span class="free-badge free">B站免费</span></li>
+      </ul>
+    </div>
+
+    <!-- 自然与科学 -->
+    <div class="domain-card orange-theme reveal">
+      <span class="card-icon">🌍</span>
+      <span class="card-tag orange-c">Domain 06</span>
+      <h3 class="card-title orange-c">自然科学与宇宙观</h3>
+      <p class="card-desc">理解物质世界的规律给你逻辑底座。从宇宙大爆炸到量子力学，科学思维是现代人最重要的武器。</p>
+      <ul class="resource-list">
+        <li><span class="res-dot orange-dot"></span><a href="https://www.youtube.com/@kurzgesagt" target="_blank">Kurzgesagt · 宇宙科学动画</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot orange-dot"></span><a href="https://ocw.mit.edu" target="_blank">MIT 开放课程 · 全免费</a><span class="free-badge free">完全免费</span></li>
+        <li><span class="res-dot orange-dot"></span><a href="https://www.khanacademy.org/science" target="_blank">Khan Academy 科学全系列</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot orange-dot"></span><a href="https://www.bilibili.com/video/BV1nJ411X7bE" target="_blank">宇宙时间线·知识宝库</a><span class="free-badge free">B站免费</span></li>
+        <li><span class="res-dot orange-dot"></span><a href="https://www.nationalgeographic.com" target="_blank">National Geographic 中文</a><span class="free-badge free">部分免费</span></li>
+      </ul>
+    </div>
+
+    <!-- 商业逻辑 -->
+    <div class="domain-card gold-theme reveal">
+      <span class="card-icon">📊</span>
+      <span class="card-tag gold">Domain 07</span>
+      <h3 class="card-title gold">商业逻辑与市场</h3>
+      <p class="card-desc">每个成功的背后都有商业模型。理解商业就是理解价值交换。从定价到营销，从供需到垄断，这些都是规律。</p>
+      <ul class="resource-list">
+        <li><span class="res-dot gold-dot"></span><a href="https://www.coursera.org/specializations/wharton-business-foundations" target="_blank">沃顿商学院商业基础</a><span class="free-badge free">免费旁听</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://hbr.org" target="_blank">哈佛商业评论 · 精选</a><span class="free-badge free">部分免费</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://www.36kr.com" target="_blank">36氪 · 商业趋势</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://www.ycombinator.com/library" target="_blank">Y Combinator 创业知识库</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot gold-dot"></span><a href="https://stratechery.com" target="_blank">Stratechery · 商业分析</a><span class="free-badge paid">部分付费</span></li>
+      </ul>
+    </div>
+
+    <!-- 认知自我 -->
+    <div class="domain-card purple-theme reveal">
+      <span class="card-icon">🪞</span>
+      <span class="card-tag" style="color:#9b59b6">Domain 08</span>
+      <h3 class="card-title" style="color:#9b59b6">认知自己</h3>
+      <p class="card-desc">认识世界的最终归宿是认识自己。你的优势、局限、动力、恐惧——这才是你人生所有决策的底层操作系统。</p>
+      <ul class="resource-list">
+        <li><span class="res-dot purple-dot"></span><a href="https://www.viacharacter.org" target="_blank">VIA 性格优势测评</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://www.gallup.com/cliftonstrengths/en/home.aspx" target="_blank">Clifton 优势测评</a><span class="free-badge paid">付费</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://www.authentichappiness.sas.upenn.edu" target="_blank">宾大积极心理测试</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://www.ted.com/talks/brene_brown_the_power_of_vulnerability" target="_blank">布琳·布朗·脆弱的力量</a><span class="free-badge free">免费</span></li>
+        <li><span class="res-dot purple-dot"></span><a href="https://www.ikigai.com" target="_blank">IKIGAI 人生意义探索</a><span class="free-badge free">免费</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="quote-break">
+  <p class="quote-text">「穷人缺乏的不是金钱，而是看见金钱流向的视角。」</p>
+  <p class="quote-attr">— 认知差即财富差</p>
+</div>
+
+<!-- SECTION 2: 财富密码 -->
+<section id="money">
+  <div class="section-header reveal">
+    <span class="section-num">02 · 财富密码</span>
+    <h2 class="section-title">让<span class="gold">钱</span>为你工作</h2>
+    <p class="section-desc">普通人赚钱不难，难的是找对适合自己的路径。以下是经过验证的30+条赚钱路径，从零成本到高杠杆，系统梳理。</p>
+  </div>
+
+  <div class="money-matrix">
+
+    <div class="highlight-box reveal">
+      <strong>赚钱的底层逻辑只有三条：</strong><br>
+      ① 用时间换钱（打工/接单）→ 上限是你的时间；<br>
+      ② 用技能/内容换钱（创作/咨询）→ 上限是你的影响力；<br>
+      ③ 用资本/系统换钱（投资/产品）→ 理论上无上限。<br>
+      <strong>聪明人的策略：从①出发，积累资本进入②，再建立系统进入③。</strong>
+    </div>
+
+    <!-- Tier 1: 零成本起步 -->
+    <div class="money-tier reveal">
+      <p class="matrix-title">▸ 阶段一 · 零成本起步（0-3个月可验证）</p>
+      <div class="tier-grid">
+
+        <div class="money-card">
+          <span class="income-badge badge-low">月入3k-8k</span>
+          <div class="money-card-icon">✍️</div>
+          <h4 class="money-card-title">内容写作与自媒体</h4>
+          <p class="money-card-desc">公众号、小红书、知乎专栏——写有价值的内容，积累流量变现。</p>
+          <ul class="money-steps">
+            <li>选择1个你懂的细分领域</li>
+            <li>每周3篇，坚持3个月</li>
+            <li>达到1万粉丝开始变现广告/带货</li>
+            <li>平台：小红书/公众号/知乎</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-low">月入2k-6k</span>
+          <div class="money-card-icon">🎯</div>
+          <h4 class="money-card-title">技能接单（自由职业）</h4>
+          <p class="money-card-desc">把你已有的技能挂到平台上接单，设计/文案/翻译/编程/视频剪辑。</p>
+          <ul class="money-steps">
+            <li>在猪八戒/程序员客栈/Fiverr注册</li>
+            <li>制作作品集，设置有竞争力的价格</li>
+            <li>前5单低价快速积累评价</li>
+            <li>好评积累后提价，接大单</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-low">月入1k-5k</span>
+          <div class="money-card-icon">🛍️</div>
+          <h4 class="money-card-title">闲置转卖 & 低买高卖</h4>
+          <p class="money-card-desc">从闲鱼开始，找价差，培养商品嗅觉，这是所有贸易的基础认知。</p>
+          <ul class="money-steps">
+            <li>清理家中闲置，掌握定价技巧</li>
+            <li>学习在拼多多/1688找货源</li>
+            <li>转卖到闲鱼/微信朋友圈</li>
+            <li>找到稳定品类后批量操作</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-low">月入2k-8k</span>
+          <div class="money-card-icon">📱</div>
+          <h4 class="money-card-title">短视频带货</h4>
+          <p class="money-card-desc">抖音/快手带货是当前流量最大的赛道，不需要粉丝，直播可立刻变现。</p>
+          <ul class="money-steps">
+            <li>申请抖音小店，选择细分品类</li>
+            <li>学习橱窗带货（不需要囤货）</li>
+            <li>每天直播2小时，测试转化率</li>
+            <li>爆单后找供应商谈价</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tier 2: 技能变现 -->
+    <div class="money-tier reveal">
+      <p class="matrix-title">▸ 阶段二 · 技能杠杆（3-12个月积累期）</p>
+      <div class="tier-grid">
+
+        <div class="money-card">
+          <span class="income-badge badge-mid">月入1w-5w</span>
+          <div class="money-card-icon">🤖</div>
+          <h4 class="money-card-title">AI工具变现</h4>
+          <p class="money-card-desc">用ChatGPT/Midjourney等AI工具提供服务，这是当下最大的时间差窗口。</p>
+          <ul class="money-steps">
+            <li>学会用AI写方案/做图/做视频</li>
+            <li>在小红书发AI教程涨粉</li>
+            <li>接企业AI培训课（1次3000+）</li>
+            <li>帮企业做AI自动化流程</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-mid">月入5k-3w</span>
+          <div class="money-card-icon">👨‍🏫</div>
+          <h4 class="money-card-title">知识付费/在线课程</h4>
+          <p class="money-card-desc">你懂的任何一件事，都可以教给不懂的人。知识的边际成本是零。</p>
+          <ul class="money-steps">
+            <li>在千聊/荔枝微课制作录播课</li>
+            <li>小圈子先验证内容价值</li>
+            <li>定价199-999元，目标100个学员</li>
+            <li>做口碑→转介绍→规模化</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-mid">月入8k-3w</span>
+          <div class="money-card-icon">💻</div>
+          <h4 class="money-card-title">独立开发/小产品</h4>
+          <p class="money-card-desc">用编程/低代码工具做解决小问题的产品，全球市场，用户付$9.9/月。</p>
+          <ul class="money-steps">
+            <li>找一个你自己有的痛点</li>
+            <li>用bubble/webflow/cursor快速开发</li>
+            <li>在ProductHunt/V2ex发布</li>
+            <li>订阅制，100用户=$1000/月</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-mid">月入5k-2w</span>
+          <div class="money-card-icon">🌍</div>
+          <h4 class="money-card-title">跨境电商</h4>
+          <p class="money-card-desc">中国供应链+全球市场=巨大套利空间。亚马逊/Etsy/速卖通都是通道。</p>
+          <ul class="money-steps">
+            <li>在1688找有潜力的产品</li>
+            <li>开Etsy/亚马逊店铺</li>
+            <li>做差异化包装和品牌</li>
+            <li>用广告测品，爆品后放量</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-mid">月入3k-1w</span>
+          <div class="money-card-icon">📊</div>
+          <h4 class="money-card-title">数据分析接单</h4>
+          <p class="money-card-desc">Excel/Python/SQL数据分析是企业刚需，学习门槛低，市场缺口大。</p>
+          <ul class="money-steps">
+            <li>学Python数据分析（3个月）</li>
+            <li>做2-3个实战项目放GitHub</li>
+            <li>在Upwork/BOSS接数据项目</li>
+            <li>逐步过渡到数据咨询</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-mid">月入5k-2w</span>
+          <div class="money-card-icon">🎨</div>
+          <h4 class="money-card-title">设计/视频创作接单</h4>
+          <p class="money-card-desc">品牌设计、短视频制作、UI/UX设计，创意类技能是最容易远程接单的。</p>
+          <ul class="money-steps">
+            <li>系统学Figma/PR/AE（B站免费）</li>
+            <li>做5个高质量案例</li>
+            <li>在站酷/猪八戒/Behance曝光</li>
+            <li>私信中小企业主动报价</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tier 3: 资本与系统 -->
+    <div class="money-tier reveal">
+      <p class="matrix-title">▸ 阶段三 · 资本与系统（需要本金或用户基础）</p>
+      <div class="tier-grid">
+
+        <div class="money-card">
+          <span class="income-badge badge-high">年化8-15%</span>
+          <div class="money-card-icon">📈</div>
+          <h4 class="money-card-title">价值投资·指数基金</h4>
+          <p class="money-card-desc">不要炒股，要投指数。长期持有宽基指数，让时间和复利做事。</p>
+          <ul class="money-steps">
+            <li>学习基本面分析（价值投资理念）</li>
+            <li>定投沪深300/标普500指数</li>
+            <li>市盈率低于历史均值时加仓</li>
+            <li>10年以上持有，不要择时</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-high">月入5w+</span>
+          <div class="money-card-icon">🏗️</div>
+          <h4 class="money-card-title">建立内容矩阵/IP</h4>
+          <p class="money-card-desc">从个人IP到内容团队，把自己打造成品牌，广告/带货/课程/咨询全线收入。</p>
+          <ul class="money-steps">
+            <li>多平台同步发布，粉丝最大化</li>
+            <li>建立私域（微信群/知识星球）</li>
+            <li>招募1-2个内容助理</li>
+            <li>开发课程/社群/咨询多条线</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-high">ROI 50-300%</span>
+          <div class="money-card-icon">🏠</div>
+          <h4 class="money-card-title">不动产与租赁</h4>
+          <p class="money-card-desc">房产仍然是中国中产最稳定的资产之一，但需要懂得选城市、选地段。</p>
+          <ul class="money-steps">
+            <li>研究人口流入城市（一二线）</li>
+            <li>学习贷款杠杆和税务优化</li>
+            <li>核心地段优先（教育/商业）</li>
+            <li>考虑REITs作为小资金替代</li>
+          </ul>
+        </div>
+
+        <div class="money-card">
+          <span class="income-badge badge-high">无上限</span>
+          <div class="money-card-icon">🌱</div>
+          <h4 class="money-card-title">创业·解决真实问题</h4>
+          <p class="money-card-desc">所有大财富都来自解决别人的问题。找到足够大的痛点，构建系统化解决方案。</p>
+          <ul class="money-steps">
+            <li>从已有客户/用户中发现痛点</li>
+            <li>用最小成本验证需求（MVP）</li>
+            <li>构建可复制的交付系统</li>
+            <li>考虑融资或加盟放大规模</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: 思维系统 -->
+<section id="mindset">
+  <div class="section-header reveal">
+    <span class="section-num">03 · 思维系统</span>
+    <h2 class="section-title">装备你的<span class="gold">认知操作系统</span></h2>
+    <p class="section-desc">行动之前是决策，决策之前是思维。顶级思维模型是普通人最容易忽视、也最值得投资的地方。</p>
+  </div>
+
+  <div class="mindset-grid">
+    <div class="mindset-left reveal">
+      <h3 class="mindset-col-title"><span class="gold">必学思维模型</span></h3>
+
+      <div class="principle">
+        <span class="principle-num">MODEL · 01</span>
+        <h4 class="principle-title">第一性原理思维</h4>
+        <p class="principle-text">不要类比，回到最基本的事实。问自己：如果一切从零开始，这件事应该怎么做？马斯克用这个思维把火箭成本降低了90%。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">MODEL · 02</span>
+        <h4 class="principle-title">复利思维</h4>
+        <p class="principle-text">不只是钱的复利，是技能/人脉/声誉的复利。每天进步1%，一年后你会成长37倍。关键是：选对方向，然后坚持足够长时间。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">MODEL · 03</span>
+        <h4 class="principle-title">机会成本意识</h4>
+        <p class="principle-text">每一个选择都意味着放弃另一个。时间是你最稀缺的资源——不是没有机会，是大多数人不知道如何评估不同机会的真实代价。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">MODEL · 04</span>
+        <h4 class="principle-title">反脆弱性</h4>
+        <p class="principle-text">不要追求稳定，要追求在波动中受益的能力。多条收入线、持续学习、保留现金——这让你在危机中比别人更有机会。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">MODEL · 05</span>
+        <h4 class="principle-title">信息过滤能力</h4>
+        <p class="principle-text">信息时代的稀缺不是信息，是注意力。学会分辨噪音与信号——减少刷短视频的时间，增加系统性阅读的时间。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">MODEL · 06</span>
+        <h4 class="principle-title">长期主义</h4>
+        <p class="principle-text">大多数人高估一年能做到的，低估十年能做到的。把视野拉到5-10年，你会发现大多数焦虑其实不重要，真正重要的是持续积累。</p>
+      </div>
+    </div>
+
+    <div class="mindset-right reveal">
+      <h3 class="mindset-col-title"><span class="jade">认知升级路线</span></h3>
+
+      <div class="principle">
+        <span class="principle-num">LEVEL · 01</span>
+        <h4 class="principle-title">从"命运论"到"主动论"</h4>
+        <p class="principle-text">第一步觉醒：你现在的位置，90%是选择的结果，不是命运的安排。承认这个事实很痛，但这是改变的前提。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">LEVEL · 02</span>
+        <h4 class="principle-title">从"单线思维"到"系统思维"</h4>
+        <p class="principle-text">不要只看眼前的工资，要看这份工作给你带来什么资源、技能、人脉积累。每件事都在一个更大的系统中运作。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">LEVEL · 03</span>
+        <h4 class="principle-title">从"消费者"到"生产者"</h4>
+        <p class="principle-text">消费内容与生产内容的认知差异极大。开始写作、录视频、做产品——生产者的视角会让你看到消费者看不到的机会。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">LEVEL · 04</span>
+        <h4 class="principle-title">从"局部最优"到"全局思考"</h4>
+        <p class="principle-text">不要只优化当前处境，要优化整个人生轨迹。有时候短期的"损失"（降薪、创业失败）是长期成长的必要代价。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">LEVEL · 05</span>
+        <h4 class="principle-title">从"独自战斗"到"借力思维"</h4>
+        <p class="principle-text">优秀的人善于借助他人的时间、资本、平台。不要用自己的资源做所有事情——学会构建让别人愿意帮你的价值交换系统。</p>
+      </div>
+
+      <div class="principle">
+        <span class="principle-num">LEVEL · 06</span>
+        <h4 class="principle-title">幸福的本质认知</h4>
+        <p class="principle-text">研究表明，年收入超过75000美元后，钱对幸福的边际贡献急剧下降。真正的幸福来自：有意义的关系、掌控感、持续成长。不要为了不需要的东西工作太久。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote-break">
+  <p class="quote-text">「你永远赚不到超出你认知范围的钱，<br>即使偶尔赚到，也会以另一种方式亏回去。」</p>
+  <p class="quote-attr">— 查理·芒格</p>
+</div>
+
+<!-- SECTION 4: 成长路径 -->
+<section id="roadmap">
+  <div class="section-header reveal">
+    <span class="section-num">04 · 成长路径</span>
+    <h2 class="section-title">你的<span class="gold">觉醒时间线</span></h2>
+    <p class="section-desc">从零开始，用3年时间系统性地重构认知和财富基础。每个阶段有清晰的目标和可执行的行动。</p>
+  </div>
+
+  <div class="roadmap-track">
+
+    <div class="roadmap-item reveal">
+      <div class="roadmap-node">M1</div>
+      <div class="roadmap-content">
+        <span class="roadmap-phase">第一个月 · 建立地基</span>
+        <h3 class="roadmap-title">认知地图 & 自我评估</h3>
+        <p class="roadmap-desc">停止无效刷屏，把每天1小时用在系统性学习上。完成自我测评，弄清楚你的优势、现有技能、可用资源。制定一个简单的3年目标。</p>
+        <div class="roadmap-tags">
+          <span class="rtag">VIA优势测评</span>
+          <span class="rtag">财务清单梳理</span>
+          <span class="rtag">技能盘点</span>
+          <span class="rtag">停止无效社交</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item reveal">
+      <div class="roadmap-node">M3</div>
+      <div class="roadmap-content">
+        <span class="roadmap-phase">前三个月 · 系统认知</span>
+        <h3 class="roadmap-title">完成8个核心认知域基础学习</h3>
+        <p class="roadmap-desc">每个认知域用2周时间做基础学习，不需要精通，需要建立框架。用费曼技巧——能给别人解释清楚，才算真正理解。同时开始第一条副业测试。</p>
+        <div class="roadmap-tags">
+          <span class="rtag">每天1小时学习</span>
+          <span class="rtag">启动第一条副业</span>
+          <span class="rtag">开始记录思考</span>
+          <span class="rtag">建立阅读习惯</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item reveal">
+      <div class="roadmap-node">M6</div>
+      <div class="roadmap-content">
+        <span class="roadmap-phase">半年 · 第一桶金</span>
+        <h3 class="roadmap-title">副业月收入突破3000元</h3>
+        <p class="roadmap-desc">这是心理上最重要的里程碑。不在于多少钱，在于证明：你有能力通过自己的努力创造主动以外的收入。把这笔钱用于继续学习，不要消费掉。</p>
+        <div class="roadmap-tags">
+          <span class="rtag">副业稳定化</span>
+          <span class="rtag">开始存款计划</span>
+          <span class="rtag">学习基础投资</span>
+          <span class="rtag">建立个人品牌</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item reveal">
+      <div class="roadmap-node">Y1</div>
+      <div class="roadmap-content">
+        <span class="roadmap-phase">第一年 · 技能深化</span>
+        <h3 class="roadmap-title">形成1-2个专业级技能，建立人脉圈</h3>
+        <p class="roadmap-desc">在你选定的领域深化，成为"1000人中的前10%"。开始构建专业人脉——不是功利社交，而是找到和你一样在努力成长的人，互相赋能。</p>
+        <div class="roadmap-tags">
+          <span class="rtag">精通一个技能</span>
+          <span class="rtag">月收入翻倍</span>
+          <span class="rtag">开始投资定投</span>
+          <span class="rtag">输出倒逼输入</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item reveal">
+      <div class="roadmap-node">Y2</div>
+      <div class="roadmap-content">
+        <span class="roadmap-phase">第二年 · 杠杆放大</span>
+        <h3 class="roadmap-title">构建可复制的收入系统</h3>
+        <p class="roadmap-desc">从出卖时间到出卖产品/内容/系统。你的第一个课程、你的第一个产品、你的第一个团队。学会让别人帮你创造价值。目标：被动收入覆盖基本开支。</p>
+        <div class="roadmap-tags">
+          <span class="rtag">产品化思维</span>
+          <span class="rtag">内容矩阵</span>
+          <span class="rtag">第一个员工</span>
+          <span class="rtag">多元化收入</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-item reveal">
+      <div class="roadmap-node">Y3</div>
+      <div class="roadmap-content">
+        <span class="roadmap-phase">第三年 · 财务自由基础</span>
+        <h3 class="roadmap-title">被动收入 > 生活成本，自由选择权</h3>
+        <p class="roadmap-desc">这不是终点，是真正开始的起点。当你不再为基本生活担忧，你才有真正意义上的自由去选择做什么、和谁在一起、住在哪里。然后把这些经验传给你的家人。</p>
+        <div class="roadmap-tags">
+          <span class="rtag">财务独立</span>
+          <span class="rtag">时间自由</span>
+          <span class="rtag">地点自由</span>
+          <span class="rtag">传承给家人</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 5: 资源库 -->
+<section id="resources">
+  <div class="section-header reveal">
+    <span class="section-num">05 · 免费资源库</span>
+    <h2 class="section-title">全球<span class="gold">最佳免费</span>学习资源</h2>
+    <p class="section-desc">精选200+个免费可靠的学习资源，按类别整理。没有借口说没有条件——这些都是零成本的。</p>
+  </div>
+
+  <div class="resource-hub">
+    <div class="hub-tabs">
+      <button class="hub-tab active" onclick="switchTab('courses')">📚 名校课程</button>
+      <button class="hub-tab" onclick="switchTab('books')">📖 经典书单</button>
+      <button class="hub-tab" onclick="switchTab('tools')">🛠️ 赚钱工具</button>
+      <button class="hub-tab" onclick="switchTab('media')">🎬 学习媒体</button>
+      <button class="hub-tab" onclick="switchTab('data')">📊 数据与报告</button>
+      <button class="hub-tab" onclick="switchTab('community')">🌐 社区平台</button>
+    </div>
+
+    <!-- 课程 -->
+    <div id="tab-courses" class="tab-content active">
+      <div class="resource-mega-grid">
+        <a href="https://www.coursera.org" target="_blank" class="res-item">
+          <div class="res-item-name">Coursera</div>
+          <div class="res-item-desc">全球顶级大学课程，可免费旁听。耶鲁、斯坦福、密歇根等3000+课程</div>
+          <div class="res-item-tag jade">免费旁听</div>
+        </a>
+        <a href="https://www.edx.org" target="_blank" class="res-item">
+          <div class="res-item-name">edX</div>
+          <div class="res-item-desc">MIT、哈佛、北大联合开放平台，高质量学术课程，免费旁听</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://ocw.mit.edu" target="_blank" class="res-item">
+          <div class="res-item-name">MIT OpenCourseWare</div>
+          <div class="res-item-desc">MIT所有课程完全免费开放，包含视频/讲义/作业</div>
+          <div class="res-item-tag jade">完全免费</div>
+        </a>
+        <a href="https://www.khanacademy.org" target="_blank" class="res-item">
+          <div class="res-item-name">Khan Academy</div>
+          <div class="res-item-desc">从数学到经济学到历史，全年龄段，完全免费，有中文</div>
+          <div class="res-item-tag jade">完全免费</div>
+        </a>
+        <a href="https://www.bilibili.com" target="_blank" class="res-item">
+          <div class="res-item-name">哔哩哔哩 学习区</div>
+          <div class="res-item-desc">中国最好的学习视频平台，编程/设计/商业/科学海量免费内容</div>
+          <div class="res-item-tag jade">完全免费</div>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" class="res-item">
+          <div class="res-item-name">YouTube 教育频道</div>
+          <div class="res-item-desc">全球最大视频库，Crash Course / Kurzgesagt / TED等顶级频道</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.futurelearn.com" target="_blank" class="res-item">
+          <div class="res-item-name">FutureLearn</div>
+          <div class="res-item-desc">英国顶级大学联合开放平台，人文/社会/技术课程丰富</div>
+          <div class="res-item-tag jade">免费旁听</div>
+        </a>
+        <a href="https://www.ted.com" target="_blank" class="res-item">
+          <div class="res-item-name">TED 演讲</div>
+          <div class="res-item-desc">全球顶尖思想家18分钟精华演讲，有中文字幕，免费全库</div>
+          <div class="res-item-tag jade">完全免费</div>
+        </a>
+        <a href="https://nptel.ac.in" target="_blank" class="res-item">
+          <div class="res-item-name">NPTEL</div>
+          <div class="res-item-desc">印度理工大学开放课程，工程/管理类超强，全免费</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.ixl.com" target="_blank" class="res-item">
+          <div class="res-item-name">学堂在线</div>
+          <div class="res-item-desc">清华大学主导的中文MOOC平台，国内顶级大学课程</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.coursera.org/learn/learning-how-to-learn" target="_blank" class="res-item">
+          <div class="res-item-name">学会如何学习 · Coursera</div>
+          <div class="res-item-desc">全球最热门课程，神经科学解析学习方法，改变你的学习效率</div>
+          <div class="res-item-tag jade">免费旁听</div>
+        </a>
+        <a href="https://cs50.harvard.edu/x/" target="_blank" class="res-item">
+          <div class="res-item-name">CS50 · 哈佛编程入门</div>
+          <div class="res-item-desc">全球最好的编程入门课，从零到C/Python/Web，完全免费</div>
+          <div class="res-item-tag jade">完全免费</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 书单 -->
+    <div id="tab-books" class="tab-content">
+      <div class="resource-mega-grid">
+        <a href="https://www.gutenberg.org" target="_blank" class="res-item">
+          <div class="res-item-name">Project Gutenberg</div>
+          <div class="res-item-desc">60000+本经典书籍免费下载，包含大量商业/哲学/历史经典</div>
+          <div class="res-item-tag jade">完全免费</div>
+        </a>
+        <a href="https://zlibrary.to" target="_blank" class="res-item">
+          <div class="res-item-name">Z-Library</div>
+          <div class="res-item-desc">全球最大电子书库，几乎所有书都能找到（教育目的使用）</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://weread.qq.com" target="_blank" class="res-item">
+          <div class="res-item-name">微信读书</div>
+          <div class="res-item-desc">大量中文书籍可免费阅读，商业/历史/心理学内容丰富</div>
+          <div class="res-item-tag jade">大量免费</div>
+        </a>
+        <a href="https://book.douban.com/top250" target="_blank" class="res-item">
+          <div class="res-item-name">豆瓣Top250书单</div>
+          <div class="res-item-desc">人类最值得读的250本书，按评分精选，配合微信读书使用</div>
+          <div class="res-item-tag jade">选书指南</div>
+        </a>
+        <div class="res-item">
+          <div class="res-item-name">穷爸爸富爸爸</div>
+          <div class="res-item-desc">罗伯特·清崎——财商启蒙第一书，改变了数千万人对钱的认知</div>
+          <div class="res-item-tag gold">必读</div>
+        </div>
+        <div class="res-item">
+          <div class="res-item-name">思考，快与慢</div>
+          <div class="res-item-desc">卡尼曼——诺贝尔经济学奖，揭示人类决策的认知偏误</div>
+          <div class="res-item-tag gold">必读</div>
+        </div>
+        <div class="res-item">
+          <div class="res-item-name">原则 · 瑞·达里奥</div>
+          <div class="res-item-desc">对冲基金之王的人生和工作原则，系统化思维的最佳范本</div>
+          <div class="res-item-tag gold">必读</div>
+        </div>
+        <div class="res-item">
+          <div class="res-item-name">纳瓦尔宝典</div>
+          <div class="res-item-desc">硅谷天使投资人的财富和幸福哲学，密度极高的思维升级</div>
+          <div class="res-item-tag gold">必读</div>
+        </div>
+        <div class="res-item">
+          <div class="res-item-name">人类简史</div>
+          <div class="res-item-desc">赫拉利——重新理解人类文明，建立全局历史观的最佳起点</div>
+          <div class="res-item-tag gold">必读</div>
+        </div>
+        <div class="res-item">
+          <div class="res-item-name">穷查理宝典</div>
+          <div class="res-item-desc">查理·芒格的思维模型合集，学会用跨学科视角思考问题</div>
+          <div class="res-item-tag gold">必读</div>
+        </div>
+        <a href="https://www.readinglists.co" target="_blank" class="res-item">
+          <div class="res-item-name">顶级CEO书单合集</div>
+          <div class="res-item-desc">比尔盖茨/马斯克/贝佐斯等推荐书单汇总，免费查阅</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.blinkist.com" target="_blank" class="res-item">
+          <div class="res-item-name">Blinkist 书摘</div>
+          <div class="res-item-desc">15分钟读完一本商业书核心内容，快速筛选值得深读的书</div>
+          <div class="res-item-tag orange">部分免费</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 工具 -->
+    <div id="tab-tools" class="tab-content">
+      <div class="resource-mega-grid">
+        <a href="https://www.canva.com" target="_blank" class="res-item">
+          <div class="res-item-name">Canva 设计</div>
+          <div class="res-item-desc">免费专业设计工具，海报/PPT/社交媒体图，无需设计基础</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://chat.openai.com" target="_blank" class="res-item">
+          <div class="res-item-name">ChatGPT</div>
+          <div class="res-item-desc">AI助手，写作/分析/代码/策划，是你的24小时免费顾问</div>
+          <div class="res-item-tag jade">免费版</div>
+        </a>
+        <a href="https://www.notion.so" target="_blank" class="res-item">
+          <div class="res-item-name">Notion</div>
+          <div class="res-item-desc">知识管理/笔记/项目管理，构建你的第二大脑，免费版够用</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://1688.com" target="_blank" class="res-item">
+          <div class="res-item-name">1688 货源</div>
+          <div class="res-item-desc">全国最大批发平台，跨境电商/微商/零售商的货源起点</div>
+          <div class="res-item-tag jade">免费注册</div>
+        </a>
+        <a href="https://www.xianyu.com" target="_blank" class="res-item">
+          <div class="res-item-name">闲鱼</div>
+          <div class="res-item-desc">最快的零成本起步电商平台，闲置变现/低买高卖入门必备</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.upwork.com" target="_blank" class="res-item">
+          <div class="res-item-name">Upwork 全球接单</div>
+          <div class="res-item-desc">全球最大自由职业平台，用英语能力解锁全球客户，美元收入</div>
+          <div class="res-item-tag jade">免费注册</div>
+        </a>
+        <a href="https://www.fiverr.com" target="_blank" class="res-item">
+          <div class="res-item-name">Fiverr 技能变现</div>
+          <div class="res-item-desc">从$5起步接全球订单，设计/写作/配音/翻译，中国卖家友好</div>
+          <div class="res-item-tag jade">免费注册</div>
+        </a>
+        <a href="https://www.zhubajie.com" target="_blank" class="res-item">
+          <div class="res-item-name">猪八戒网</div>
+          <div class="res-item-desc">中国最大技能交易平台，设计/文案/策划/开发全都可以接单</div>
+          <div class="res-item-tag jade">免费注册</div>
+        </a>
+        <a href="https://midjourney.com" target="_blank" class="res-item">
+          <div class="res-item-name">Midjourney AI绘画</div>
+          <div class="res-item-desc">AI图像生成，做设计/插画/商品图，提供差异化服务</div>
+          <div class="res-item-tag orange">付费</div>
+        </a>
+        <a href="https://www.figma.com" target="_blank" class="res-item">
+          <div class="res-item-name">Figma UI设计</div>
+          <div class="res-item-desc">专业UI/UX设计工具，免费版强大，前端/产品经理必备</div>
+          <div class="res-item-tag jade">免费版</div>
+        </a>
+        <a href="https://analytics.google.com" target="_blank" class="res-item">
+          <div class="res-item-name">Google Analytics</div>
+          <div class="res-item-desc">网站数据分析，理解流量和用户行为，运营必学基础工具</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.producthunt.com" target="_blank" class="res-item">
+          <div class="res-item-name">Product Hunt</div>
+          <div class="res-item-desc">发现最新数字产品，找商机/找灵感/发布你的产品获得曝光</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 媒体 -->
+    <div id="tab-media" class="tab-content">
+      <div class="resource-mega-grid">
+        <a href="https://www.youtube.com/@GrahamStephan" target="_blank" class="res-item">
+          <div class="res-item-name">Graham Stephan</div>
+          <div class="res-item-desc">YouTube财富频道，个人理财/投资/房产，平易近人，超实用</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.youtube.com/@ali-abdaal" target="_blank" class="res-item">
+          <div class="res-item-name">Ali Abdaal</div>
+          <div class="res-item-desc">剑桥医学生转职内容创作者，生产力/副业/幸福生活方法论</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.bilibili.com/video/BV1Bs411d7rx" target="_blank" class="res-item">
+          <div class="res-item-name">经济机器如何运转·达里奥</div>
+          <div class="res-item-desc">30分钟理解全球经济体系，B站有高质量中文版，必看</div>
+          <div class="res-item-tag jade">B站免费</div>
+        </a>
+        <a href="https://www.youtube.com/@kurzgesagt" target="_blank" class="res-item">
+          <div class="res-item-name">Kurzgesagt</div>
+          <div class="res-item-desc">科学/宇宙/社会动画解说，极高质量，培养科学世界观</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://podcasts.apple.com/us/podcast/how-i-built-this-with-guy-raz/id1150510297" target="_blank" class="res-item">
+          <div class="res-item-name">How I Built This · NPR</div>
+          <div class="res-item-desc">顶级创始人亲述创业故事播客，Airbnb/Instagram/Spanx等</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://36kr.com/user/5740572521" target="_blank" class="res-item">
+          <div class="res-item-name">36氪播客</div>
+          <div class="res-item-desc">中文商业播客，硬核创业/投资/科技趋势内容</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.xiaoyuzhoufm.com" target="_blank" class="res-item">
+          <div class="res-item-name">小宇宙播客</div>
+          <div class="res-item-desc">中文播客聚合平台，商业/财富/思维类播客非常丰富</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.youtube.com/@veritasium" target="_blank" class="res-item">
+          <div class="res-item-name">Veritasium</div>
+          <div class="res-item-desc">科学/数学/工程深度解析，建立严谨的理性思维方式</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 数据 -->
+    <div id="tab-data" class="tab-content">
+      <div class="resource-mega-grid">
+        <a href="https://ourworldindata.org" target="_blank" class="res-item">
+          <div class="res-item-name">Our World in Data</div>
+          <div class="res-item-desc">用数据看世界所有问题，贫富/健康/教育/能源，牛津大学出品</div>
+          <div class="res-item-tag jade">完全免费</div>
+        </a>
+        <a href="https://data.worldbank.org" target="_blank" class="res-item">
+          <div class="res-item-name">世界银行数据库</div>
+          <div class="res-item-desc">全球各国经济/贫困/教育数据，分析全球经济格局的权威来源</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.statista.com" target="_blank" class="res-item">
+          <div class="res-item-name">Statista</div>
+          <div class="res-item-desc">全球最大统计数据平台，市场研究必备，部分内容免费</div>
+          <div class="res-item-tag orange">部分免费</div>
+        </a>
+        <a href="https://www.pewresearch.org" target="_blank" class="res-item">
+          <div class="res-item-name">皮尤研究中心</div>
+          <div class="res-item-desc">全球最权威的社会科学研究机构，理解社会趋势的数据来源</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.mckinsey.com/mgi" target="_blank" class="res-item">
+          <div class="res-item-name">麦肯锡全球研究院</div>
+          <div class="res-item-desc">行业分析/未来趋势报告，免费获取，理解商业格局的最佳材料</div>
+          <div class="res-item-tag jade">免费报告</div>
+        </a>
+        <a href="https://www.cbinsights.com" target="_blank" class="res-item">
+          <div class="res-item-name">CB Insights</div>
+          <div class="res-item-desc">创投/科技趋势分析，了解哪些行业在被资本追捧</div>
+          <div class="res-item-tag orange">部分免费</div>
+        </a>
+        <a href="https://www.iresearch.cn" target="_blank" class="res-item">
+          <div class="res-item-name">艾瑞咨询</div>
+          <div class="res-item-desc">中国行业研究报告，互联网/电商/新消费趋势分析</div>
+          <div class="res-item-tag jade">部分免费</div>
+        </a>
+        <a href="https://finance.yahoo.com" target="_blank" class="res-item">
+          <div class="res-item-name">Yahoo Finance</div>
+          <div class="res-item-desc">股票/基金/经济新闻实时数据，投资学习必备免费工具</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 社区 -->
+    <div id="tab-community" class="tab-content">
+      <div class="resource-mega-grid">
+        <a href="https://www.reddit.com/r/financialindependence" target="_blank" class="res-item">
+          <div class="res-item-name">r/financialindependence</div>
+          <div class="res-item-desc">全球最大财务独立社区，真实故事+实用方法，英文但值得</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.reddit.com/r/entrepreneur" target="_blank" class="res-item">
+          <div class="res-item-name">r/entrepreneur</div>
+          <div class="res-item-desc">创业者社区，真实创业经历分享，比任何课程都接地气</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.v2ex.com" target="_blank" class="res-item">
+          <div class="res-item-name">V2EX</div>
+          <div class="res-item-desc">中国程序员/创作者社区，副业/独立开发/远程工作讨论活跃</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.indiehackers.com" target="_blank" class="res-item">
+          <div class="res-item-name">Indie Hackers</div>
+          <div class="res-item-desc">独立创业者社区，透明分享收入和经验，找到同路人</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.producthunt.com" target="_blank" class="res-item">
+          <div class="res-item-name">Product Hunt</div>
+          <div class="res-item-desc">产品发布社区，发现新工具/新机会，验证产品想法</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.xiaohongshu.com" target="_blank" class="res-item">
+          <div class="res-item-name">小红书副业圈</div>
+          <div class="res-item-desc">搜索"副业""赚钱"，大量真实的普通人变现经验分享</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://www.zhihu.com" target="_blank" class="res-item">
+          <div class="res-item-name">知乎专业问答</div>
+          <div class="res-item-desc">搜索你想知道的任何问题，有大量专业人士详细回答</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+        <a href="https://twitter.com" target="_blank" class="res-item">
+          <div class="res-item-name">Twitter / X 信息流</div>
+          <div class="res-item-desc">关注顶级创业者/投资人，获取一手未经过滤的真实思考</div>
+          <div class="res-item-tag jade">免费</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">觉醒地图</div>
+  <p class="footer-tagline">AWAKENING MAP · FOR ORDINARY PEOPLE</p>
+  <p class="footer-note">
+    所有外部资源均为公开免费资源，本平台仅作整理与导航，不构成投资建议。<br>
+    真正的改变始于你打开这个页面后的第一个行动，而不是看完之后继续刷短视频。<br><br>
+    <span style="color:rgba(245,240,232,0.5)">「世界是平的，信息是对称的，认知是唯一的护城河。」</span>
+  </p>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.hub-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 80) {
+      nav.style.padding = '0.6rem 2rem';
+    } else {
+      nav.style.padding = '1rem 2rem';
+    }
+  });
+
+  // Stagger reveals in grid
+  document.querySelectorAll('.map-grid .domain-card, .tier-grid .money-card, .resource-mega-grid .res-item').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  });
+</script>
+</body>
+</html>
